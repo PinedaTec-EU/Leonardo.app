@@ -5,3 +5,18 @@ output/
 
 __pycache__/
 *.pyc
+
+# Local workspace instructions and tooling
+/AGENTS.md
+/CLAUDE.md
+/CODEX.md
+/COPILOT.md
+/.skills
+/.agents
+/.codex
+/.claude
+/.wiki
+/.worktrees
+/.env
+/.env.*
+/.local
