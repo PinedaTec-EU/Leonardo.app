@@ -31,7 +31,8 @@ struct ReleaseNotesView: View {
                     }
                     if !additionalHistory.isEmpty {
                         Text(L10n.text("Other changes through PR #207")).font(.headline)
-                        ForEach(additionalHistory) { note in
+                        // Give the archive its own SwiftUI identity even when a new PR reuses its number.
+                        ForEach(additionalHistory, id: \.url) { note in
                             changeRow(pr: note.pr, version: nil, url: note.url, summary: localizedSummary(note))
                         }
                     }
