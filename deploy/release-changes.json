@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "repository": "PinedaTec-EU/LeonardoMD",
+  "segments": [
+    "release",
+    "feature",
+    "build"
+  ],
+  "version": "0.5.2633",
+  "initial_version": "0.5.2633",
+  "changes": []
+}
