@@ -14,7 +14,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
-    runs-on: macos-15
+    # Both pools use the same Xcode and full test and package checks.
+    # A retry can use Apple silicon if the Intel pool is unavailable.
+    runs-on: ${{ github.run_attempt == 1 && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

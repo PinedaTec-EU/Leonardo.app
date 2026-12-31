@@ -2,5 +2,5 @@
   "delta": {
     "build": 5
   },
-  "summary": "Mac releases now use Leonardo.app for version history, signed beta downloads, update feeds and the stable status of a tested build."
+  "summary": "Leonardo.app now tracks Mac versions and PR summaries, checks packages in CI, publishes signed beta updates and verifies that an owner-approved promotion preserves the tested ZIP and confirms its stable status."
 }
