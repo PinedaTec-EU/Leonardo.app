@@ -2,7 +2,21 @@
 <rss xmlns:leonardo="https://pinedatec.eu/xml-namespaces/leonardo" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>LeonardoMD</title>
-        <item leonardo:channel="stable">
+        <item leonardo:channel="beta">
+            <title>0.5.2633</title>
+            <pubDate>Thu, 31 Dec 2026 10:02:50 +0100</pubDate>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>2633</sparkle:version>
+            <sparkle:shortVersionString>0.5.2633</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown">- Leonardo now checks for Mac updates through Leonardo.app. Your selected channel and automatic check settings stay in place.
+- The English and Spanish guides link to the new downloads and explain how to update manually.
+- To try this beta, choose Beta in Preferences → Updates. After installation, reopen Updates and choose Check now to verify the new connection.
+</description>
+            <enclosure url="https://github.com/PinedaTec-EU/Leonardo.app/releases/download/v0.5.2633/LeonardoMD-0.5.2633.zip" length="30750627" type="application/octet-stream" sparkle:edSignature="8u6Nt9w1OvjhSuWA0FRKovNxaKo7R7hIrryWnNmi3szvBLjl4Et5+naULIz1drd9Tb2AFPShtzLl6f/BjLNSAw==" />
+        </item>
+    <item leonardo:channel="stable">
             <title>0.5.2613</title>
             <pubDate>Wed, 16 Dec 2026 16:05:08 +0100</pubDate>
             <sparkle:version>2613</sparkle:version>
