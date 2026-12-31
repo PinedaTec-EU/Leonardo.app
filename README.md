@@ -17,6 +17,6 @@ Choose the signed **LeonardoMD-…zip** release asset, extract it and move **Leo
 
 This repository contains the public macOS application, its helper, reusable Swift libraries, tests, documentation and examples. The iPhone and iPad application is maintained separately.
 
-With Xcode and Swift 6 installed on macOS, run `swift test` to test the package and `./scripts/build-app.sh` to create a local app in `output/LeonardoMD.app`. Local builds do not enable signed updates. The public source starts with a clean snapshot. Local builds start with an empty release-notes history. The signed migration packages retain their original release metadata.
+With Xcode and Swift 6 installed on macOS, run `swift test` to test the package and `./scripts/build-app.sh` to create a local app in `output/LeonardoMD.app`. Local builds do not enable signed updates. The public source starts with a clean snapshot. The [Mac release guide](doc/releases.md) explains how versions, signed downloads and update channels are verified.
 
 [MIT license](LICENSE). Vendored resources include their respective notices.

@@ -9,7 +9,7 @@ func releaseNotesFixture(count: Int = 3) throws -> ReleaseChanges {
          "summary": "Documents retain their metadata when saved. This synthetic change demonstrates the full description and its link to the source pull request."]
     }
     let data = try JSONSerialization.data(withJSONObject: [
-        "schema_version": 1, "repository": "PinedaTec-EU/LeonardoMD", "version": "0.1.\(count)",
+        "schema_version": 1, "repository": "PinedaTec-EU/Leonardo.app", "version": "0.1.\(count)",
         "initial_version": "0.1.0", "segments": ["release", "feature", "build"], "changes": changes
     ])
     return try ReleaseChanges.load(data: data, packagedVersion: "0.1.\(count)")
@@ -82,6 +82,16 @@ final class ReleaseChangesTests: XCTestCase {
 
 @MainActor
 final class ReleaseNotesPresentationTests: XCTestCase {
+    func testPublicSummaryAndHistoricalNoteHaveSeparatePRNumbers() throws {
+        let notes = try releaseNotesFixture(count: 8)
+        let change = try XCTUnwrap(notes.changes.first { $0.pr == 8 })
+        let view = ReleaseNotesView(notes: notes, baseline: nil, showFullHistory: true,
+                                    onSuppressionChange: { _ in }, onClose: {})
+        let archived = try XCTUnwrap(view.additionalHistory.first { $0.pr == change.pr })
+        XCTAssertNotEqual(archived.en, change.summary)
+        XCTAssertEqual(view.summary(for: change), change.summary)
+    }
+
     func testHistoricalCoverageForDowngradeAndUnknownBaselineInBothLanguages() throws {
         let previous = LanguageSettings.shared.language
         defer { LanguageSettings.shared.language = previous }

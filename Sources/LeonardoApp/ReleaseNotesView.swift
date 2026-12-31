@@ -26,14 +26,13 @@ struct ReleaseNotesView: View {
                             pr: change.pr,
                             version: change.toVersion,
                             url: URL(string: "https://github.com/\(notes.repository)/pull/\(change.pr)")!,
-                            summary: HistoricalReleaseNote.byPR[change.pr].map(localizedSummary)
-                                ?? change.summary
-                                ?? L10n.text("No detailed summary was recorded for this historical change.")
+                            summary: summary(for: change)
                         )
                     }
                     if !additionalHistory.isEmpty {
                         Text(L10n.text("Other changes through PR #207")).font(.headline)
-                        ForEach(additionalHistory) { note in
+                        // Give the archive its own SwiftUI identity even when a new PR reuses its number.
+                        ForEach(additionalHistory, id: \.url) { note in
                             changeRow(pr: note.pr, version: nil, url: note.url, summary: localizedSummary(note))
                         }
                     }
@@ -66,10 +65,14 @@ struct ReleaseNotesView: View {
         notes.changes(after: showFullHistory ? nil : baseline)
     }
 
-    private var additionalHistory: [HistoricalReleaseNote] {
-        guard showFullHistory else { return [] }
-        let versionedPRs = Set(notes.changes.map(\.pr))
-        return HistoricalReleaseNote.all.filter { !versionedPRs.contains($0.pr) }
+    // PR numbers are unique only within a repository. The bundled archive
+    // and this repository's generated changes are independent collections.
+    func summary(for change: ReleaseChanges.Change) -> String {
+        change.summary ?? L10n.text("No detailed summary was recorded for this historical change.")
+    }
+
+    var additionalHistory: [HistoricalReleaseNote] {
+        showFullHistory ? HistoricalReleaseNote.all : []
     }
 
     private func localizedSummary(_ note: HistoricalReleaseNote) -> String {

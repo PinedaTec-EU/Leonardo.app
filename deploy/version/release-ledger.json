@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "version": {
+    "initial_version": "0.5.2633",
+    "segments": [
+      "release",
+      "feature",
+      "build"
+    ],
+    "state_path": "deploy/version/version.yaml",
+    "entries_path": "deploy/version/entries",
+    "version_output_path": "version.nfo",
+    "manifest_outputs": [],
+    "entry_policy": {
+      "versioned_paths": [
+        "Sources/**",
+        "Tests/**",
+        "Package.swift",
+        "Package.resolved",
+        "assets/**",
+        "scripts/**",
+        "launch.sh",
+        ".github/workflows/**",
+        "deploy/version/release-ledger.json"
+      ],
+      "materialization_paths": [],
+      "bootstrap_paths": [
+        ".gitignore",
+        "README.md",
+        "doc/releases.md",
+        "deploy/release-changes.json"
+      ],
+      "require_issue_title": true,
+      "require_summary_from_pr": 4
+    },
+    "changes_output_path": "deploy/release-changes.json"
+  },
+  "release_notes": {
+    "path": "deploy/release-notes.md",
+    "grouping_segments": 2,
+    "require_applied_version": true,
+    "evidence": {
+      "kind": "github_release",
+      "repository": "PinedaTec-EU/Leonardo.app",
+      "tag_pattern": "v{version}",
+      "allow_prerelease": true
+    }
+  }
+}

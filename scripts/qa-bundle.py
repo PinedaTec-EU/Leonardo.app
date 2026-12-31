@@ -67,7 +67,7 @@ def release_changes_report(bundle, source_root, checkout_sha):
     version = (source_root / 'version.nfo').read_text(encoding='utf-8').strip()
     artifact = json.loads(source)
     if (source != packaged or artifact.get('schema_version') != 1
-            or artifact.get('repository') != 'PinedaTec-EU/LeonardoMD'
+            or artifact.get('repository') != 'PinedaTec-EU/Leonardo.app'
             or artifact.get('version') != version or not isinstance(artifact.get('changes'), list)
             or metadata.get('CFBundleIdentifier') != 'eu.pinedatec.LeonardoMD'
             or metadata.get('CFBundleShortVersionString') != version
