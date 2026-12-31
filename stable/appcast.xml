@@ -3,17 +3,26 @@
     <channel>
         <title>LeonardoMD</title>
         <item leonardo:channel="stable">
-            <title>0.5.2633</title>
-            <pubDate>Thu, 31 Dec 2026 10:02:50 +0100</pubDate>
-            <sparkle:version>2633</sparkle:version>
-            <sparkle:shortVersionString>0.5.2633</sparkle:shortVersionString>
+            <title>0.5.2642</title>
+            <pubDate>Thu, 31 Dec 2026 19:03:19 +0100</pubDate>
+            <sparkle:version>2642</sparkle:version>
+            <sparkle:shortVersionString>0.5.2642</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown">- Leonardo now checks for Mac updates through Leonardo.app. Your selected channel and automatic check settings stay in place.
-- The English and Spanish guides link to the new downloads and explain how to update manually.
-- To try this beta, choose Beta in Preferences → Updates. After installation, reopen Updates and choose Check now to verify the new connection.
+            <description sparkle:format="markdown">LeonardoMD 0.5.2642 is a beta for Mac.
+
+### What changed
+
+- Release notes now show the correct summaries when an older change and a new one share a pull request number.
+- Leonardo now verifies the publication status of new builds through Leonardo.app. Existing signed releases retain their original verification records.
+
+### How to update
+
+In LeonardoMD 0.5.2633, open **Preferences → Updates**, choose **Beta** and select **Check now**. Save any pending changes before installing. After Leonardo reopens, check for updates again.
+
+The stable channel continues to offer 0.5.2633. To review the changes in this beta, see [pull request #4](https://github.com/PinedaTec-EU/Leonardo.app/pull/4).
 </description>
-            <enclosure url="https://github.com/PinedaTec-EU/Leonardo.app/releases/download/v0.5.2633/LeonardoMD-0.5.2633.zip" length="30750627" type="application/octet-stream" sparkle:edSignature="8u6Nt9w1OvjhSuWA0FRKovNxaKo7R7hIrryWnNmi3szvBLjl4Et5+naULIz1drd9Tb2AFPShtzLl6f/BjLNSAw==" />
+            <enclosure url="https://github.com/PinedaTec-EU/Leonardo.app/releases/download/v0.5.2642/LeonardoMD-0.5.2642.zip" length="30733813" type="application/octet-stream" sparkle:edSignature="zWwW0E1/gmW2Z9pOt7Qm7y1O+lkFhPD4xxMQvufnuJzV4tAOQxQ7GEnEx2ZM501b5GTt1pI2Qi1Q8Y/5t+OeAg==" />
         </item>
     </channel>
 </rss>
