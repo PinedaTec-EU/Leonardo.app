@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[2]
 ENGINE = os.environ.get("LEDGER_ENGINE_ROOT")
 
 
+class BootstrapTests(unittest.TestCase):
+    def test_summary_boundary_starts_with_the_adoption_pull_request(self):
+        config = json.loads((ROOT / "deploy/version/release-ledger.json").read_text())
+        self.assertEqual(config["version"]["entry_policy"]["require_summary_from_pr"], 4)
+
+
 @unittest.skipUnless(ENGINE, "Set LEDGER_ENGINE_ROOT to exercise the pinned shared engine")
 class ReleaseLedgerTests(unittest.TestCase):
     def setUp(self):

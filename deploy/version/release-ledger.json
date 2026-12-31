@@ -31,7 +31,7 @@
         "deploy/release-changes.json"
       ],
       "require_issue_title": true,
-      "require_summary_from_pr": 1
+      "require_summary_from_pr": 4
     },
     "changes_output_path": "deploy/release-changes.json"
   },

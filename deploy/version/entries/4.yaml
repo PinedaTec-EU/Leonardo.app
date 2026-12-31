@@ -1,6 +1,6 @@
 {
   "delta": {
-    "build": 5
+    "build": 6
   },
   "summary": "Leonardo.app now tracks Mac versions and PR summaries, checks packages in CI, publishes signed beta updates and verifies that an owner-approved promotion preserves the tested ZIP and confirms its stable status."
 }
