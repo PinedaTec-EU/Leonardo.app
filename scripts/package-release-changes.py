@@ -10,7 +10,7 @@ def package_changes(source: Path, version_file: Path, destination: Path) -> None
     artifact = json.loads(source.read_text(encoding="utf-8"))
     version = version_file.read_text(encoding="utf-8").strip()
     if (artifact.get("schema_version") != 1 or artifact.get("version") != version
-            or artifact.get("repository") != "PinedaTec-EU/LeonardoMD"
+            or artifact.get("repository") != "PinedaTec-EU/Leonardo.app"
             or not isinstance(artifact.get("changes"), list)):
         raise ValueError("Central release changes must match the canonical packaged version and repository")
     destination.parent.mkdir(parents=True, exist_ok=True)

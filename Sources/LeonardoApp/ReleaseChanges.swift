@@ -23,7 +23,7 @@ struct ReleaseChanges: Decodable, Equatable {
     let initialVersion: String
     let segments: [String]
     let changes: [Change]
-    static let repositoryIdentity = "PinedaTec-EU/LeonardoMD"
+    static let repositoryIdentity = "PinedaTec-EU/Leonardo.app"
 
     enum CodingKeys: String, CodingKey {
         case repository, version, segments, changes

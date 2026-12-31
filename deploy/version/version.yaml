@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "initial_version": "0.5.2633",
+  "current_version": "0.5.2633",
+  "segments": [
+    "release",
+    "feature",
+    "build"
+  ],
+  "applied": []
+}

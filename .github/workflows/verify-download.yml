@@ -1,0 +1,17 @@
+name: Verify public Mac downloads
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 6 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 scripts/verify-public-release.py

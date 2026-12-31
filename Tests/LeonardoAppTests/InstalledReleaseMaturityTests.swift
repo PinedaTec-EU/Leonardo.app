@@ -7,7 +7,7 @@ import XCTest
 
 @MainActor
 final class InstalledReleaseMaturityTests: XCTestCase {
-    let identity = InstalledReleaseIdentity(version: "0.1.601", build: "601", executableSHA256: String(repeating: "a", count: 64), resourceSealSHA256: String(repeating: "d", count: 64))
+    let identity = InstalledReleaseIdentity(version: "0.5.2634", build: "2634", executableSHA256: String(repeating: "a", count: 64), resourceSealSHA256: String(repeating: "d", count: 64))
 
     func configuration(key: Curve25519.Signing.PrivateKey, channel: UpdateChannel = .beta) -> UpdateConfiguration {
         let publicKey = key.publicKey.rawRepresentation.base64EncodedString()
@@ -16,9 +16,9 @@ final class InstalledReleaseMaturityTests: XCTestCase {
             "LeonardoStableFeedURL": "https://example.com/stable.xml", "LeonardoBetaFeedURL": "https://example.com/beta.xml"])
     }
 
-    func proof(key: Curve25519.Signing.PrivateKey, version: String = "0.1.601", build: String = "601",
+    func proof(key: Curve25519.Signing.PrivateKey, version: String = "0.5.2634", build: String = "2634",
                digest: String = String(repeating: "a", count: 64), seal: String = String(repeating: "d", count: 64), channel: String = "stable",
-               repository: String = "PinedaTec-EU/LeonardoMD", schema: Int = 1) throws -> Data {
+               repository: String = "PinedaTec-EU/Leonardo.app", schema: Int = 1) throws -> Data {
         let payload = try JSONEncoder().encode(ReleaseMaturityProof.Publication(schema: schema,
             repository: repository, version: version, build: build, executableSHA256: digest,
             resourceSealSHA256: seal, archiveSHA256: String(repeating: "b", count: 64), channel: channel))
@@ -95,6 +95,7 @@ final class InstalledReleaseMaturityTests: XCTestCase {
         let cases = try [proof(key: Curve25519.Signing.PrivateKey()), proof(key: key, version: "0.1.600"),
             proof(key: key, build: "600"), proof(key: key, digest: String(repeating: "c", count: 64)),
             proof(key: key, seal: String(repeating: "e", count: 64)), proof(key: key, channel: "beta"), proof(key: key, repository: "other/repo"),
+            proof(key: key, repository: "PinedaTec-EU/LeonardoMD"),
             proof(key: key, schema: 2), tampered, Data("{}".utf8), Data(repeating: 0, count: 16_385)]
         for data in cases {
             let suite = "ReleaseMaturityTests.\(UUID().uuidString)"

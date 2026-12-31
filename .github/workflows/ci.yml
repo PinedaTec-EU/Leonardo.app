@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
 permissions:
   contents: read
 concurrency:
@@ -23,5 +25,5 @@ jobs:
           python-version: '3.12'
       - run: python3 scripts/check-public-tree.py
       - run: python3 -m unittest discover -s scripts/tests
-      - run: swift test --filter 'ReleaseNotesTests|InstalledReleaseMaturityTests'
+      - run: swift test --filter 'ReleaseChangesTests|ReleaseNotes.*Tests|InstalledReleaseMaturityTests|ApplicationUpdatesTests|UpdateVersionTests'
       - run: ./scripts/build-app.sh

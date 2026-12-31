@@ -23,7 +23,10 @@ struct ReleaseMaturityProof: Codable, Sendable {
               let key = try? Curve25519.Signing.PublicKey(rawRepresentation: publicKey),
               key.isValidSignature(signature, for: payload),
               let publication = try? JSONDecoder().decode(Publication.self, from: payload) else { return false }
-        return publication.schema == 1 && publication.repository == "PinedaTec-EU/LeonardoMD"
+        // Older, already distributed packages retain the publisher in their signed proof.
+        guard let build = Int(identity.build), build > 0 else { return false }
+        let publisher = build <= 2633 ? "PinedaTec-EU/LeonardoMD" : ReleaseChanges.repositoryIdentity
+        return publication.schema == 1 && publication.repository == publisher
             && publication.channel == "stable" && publication.version == identity.version
             && publication.build == identity.build && publication.executableSHA256 == identity.executableSHA256
             && publication.resourceSealSHA256 == identity.resourceSealSHA256
