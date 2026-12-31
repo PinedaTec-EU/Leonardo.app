@@ -82,6 +82,16 @@ final class ReleaseChangesTests: XCTestCase {
 
 @MainActor
 final class ReleaseNotesPresentationTests: XCTestCase {
+    func testPublicSummaryAndHistoricalNoteHaveSeparatePRNumbers() throws {
+        let notes = try releaseNotesFixture(count: 8)
+        let change = try XCTUnwrap(notes.changes.first { $0.pr == 8 })
+        let view = ReleaseNotesView(notes: notes, baseline: nil, showFullHistory: true,
+                                    onSuppressionChange: { _ in }, onClose: {})
+        let archived = try XCTUnwrap(view.additionalHistory.first { $0.pr == change.pr })
+        XCTAssertNotEqual(archived.en, change.summary)
+        XCTAssertEqual(view.summary(for: change), change.summary)
+    }
+
     func testHistoricalCoverageForDowngradeAndUnknownBaselineInBothLanguages() throws {
         let previous = LanguageSettings.shared.language
         defer { LanguageSettings.shared.language = previous }

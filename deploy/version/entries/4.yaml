@@ -1,6 +1,6 @@
 {
   "delta": {
-    "build": 3
+    "build": 5
   },
   "summary": "Mac releases now use Leonardo.app for version history, signed beta downloads, update feeds and the stable status of a tested build."
 }

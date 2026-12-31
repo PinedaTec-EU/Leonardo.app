@@ -39,7 +39,7 @@ app="$PWD/output/LeonardoMD.app"
 tools="$PWD/.build/artifacts/sparkle/Sparkle/bin"
 python3 scripts/verify-update-signing-key.py "$app/Contents/Info.plist" "$tools/generate_keys" "${SPARKLE_KEY_ACCOUNT:-LeonardoMD-stable}"
 python3 scripts/bundle-dependencies.py "$app" --sign-identity "$DEVELOPER_ID_APPLICATION"
-python3 scripts/qa-bundle.py --verify-only "$app"
+python3 scripts/qa-bundle.py --verify-only --report "$PWD/output/report.json" "$app"
 notary_archive="$PWD/output/notary.zip"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$notary_archive"
 if [ "$notarize" = 1 ]; then
